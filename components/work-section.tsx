@@ -52,7 +52,7 @@ export function WorkSection({ work }: { work: WorkItem[] }) {
                       {item.tags.map((tag) => <span key={tag} className="rounded-md border border-zinc-900 bg-zinc-900 px-2.5 py-1 text-[10px] font-medium text-white dark:border-white dark:bg-white dark:text-black">{tag}</span>)}
                     </div>
                     {item.visitUrl && (
-                      <a href={item.visitUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 rounded-md border border-transparent bg-black px-3 py-1 text-xs font-medium text-white transition-colors hover:bg-black/85 dark:bg-white dark:text-black dark:hover:bg-white/85">
+                      <a href={item.visitUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-xs font-medium text-foreground underline underline-offset-4 transition-opacity hover:opacity-70">
                         Visit site <ExternalLink className="size-3" />
                       </a>
                     )}
