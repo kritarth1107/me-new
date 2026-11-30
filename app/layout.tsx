@@ -1,5 +1,10 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
+import { ThemeProvider } from "@/components/theme-provider";
+import { FlickeringGrid } from "@/components/magicui/flickering-grid";
+import { Navbar } from "@/components/navbar";
+import { DATA } from "@/data/resume";
+import { cn } from "@/lib/utils";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -13,141 +18,38 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Kritarth Agrawal | Builder, Writer, Infrastructure Obsessed",
-  description: "Technical founder building verifiable authorization infrastructure for AI agents. Specialist in zero-knowledge systems, distributed databases, and high-stakes infrastructure.",
+  metadataBase: new URL(DATA.url),
+  title: {
+    default: DATA.name,
+    template: `%s | ${DATA.name}`,
+  },
+  description: DATA.description,
   keywords: [
-    "Kritarth Agrawal", "Kritarth", "Agrawal", "singhalkritarth", "Kritarth1107",
-    "Software Engineer", "Technical Founder", "Infrastructure Engineer", "Builder", "Writer",
-    "Cryptography", "zkSNARKs", "FHE", "Fully Homomorphic Encryption", "Zero-Knowledge Proofs",
-    "Groth16", "PLONK", "Rust", "Rust Programming", "Go", "Golang", "TypeScript", "Solidity",
-    "React", "Next.js", "Tailwind CSS", "Distributed Systems", "Database Internals", "Storage Engines",
-    "MVCC", "Multi-Version Concurrency Control", "WAL", "Write-Ahead Logging", "ACID", "ACID Transactions",
-    "AES-256-GCM", "Argon2", "Proovs", "GraniteDB", "Airchains", "NKDA", "NFT", "Blockchain",
-    "Polygon", "Ethereum", "Arbitrum", "ZK-Rollups", "Layer 2", "Infrastructure", "AI Agents",
-    "Autonomous Systems", "Verifiable Authorization", "Cryptographic Audit Trails", "Zero-Trust Architecture",
-    "Confidential Computing", "BFT", "Byzantine Fault Tolerance", "High-Concurrency", "K8s", "Kubernetes",
-    "Cloud Native", "Verification Circuits", "Penetration Assessment", "Compliance Audit", "DevOps", "SRE",
-    "Systems Engineering", "Backend Development", "Web Development", "Full-Stack", "Open Source",
-    "Forbes India", "Medium Writer", "Level Up Coding", "GitConnected", "IT Chronicles", "Software Architecture",
-    "Problem-First Engineering", "Critical Infrastructure", "COVID Authorization", "Emergency Service",
-    "Public Sector", "Land Registry", "Smart Contracts", "Web3", "Cybersecurity", "Auth Systems",
-    "Protocol Design", "API Design", "SDK Development", "Distributed Databases", "NoSQL", "Relational Databases",
-    "Performance Optimization", "Low-Latency", "Scalable Infrastructure", "Startup Founder", "Entrepreneur",
-    "Technology Consultant", "Arch Minimalist", "Kritarth Agrawal expert", "Kritarth Agrawal developer",
-    "Kritarth Agrawal engineer", "Kritarth Agrawal specialist", "Kritarth Agrawal researcher",
-    "Kritarth Agrawal architect", "Kritarth Agrawal lead", "Kritarth Agrawal senior",
-    "Kritarth Agrawal implementation", "Kritarth Agrawal optimization", "Kritarth Agrawal design",
-    "Kritarth Agrawal protocol", "Kritarth Agrawal systems", "Kritarth Agrawal infrastructure",
-    "Kritarth Agrawal stack", "Kritarth Agrawal security", "Kritarth Agrawal performance",
-    "Kritarth Agrawal scalability", "Kritarth Agrawal innovation", "Kritarth Agrawal technology",
-    "Kritarth expert", "Kritarth developer", "Kritarth engineer", "Kritarth specialist", "Kritarth researcher",
-    "Kritarth architect", "Kritarth lead", "Kritarth senior", "Kritarth implementation",
-    "Kritarth optimization", "Kritarth design", "Kritarth protocol", "Kritarth systems",
-    "Kritarth infrastructure", "Kritarth stack", "Kritarth security", "Kritarth performance",
-    "Kritarth scalability", "Kritarth innovation", "Kritarth technology", "Agrawal expert",
-    "Agrawal developer", "Agrawal engineer", "Agrawal specialist", "Agrawal researcher", "Agrawal architect",
-    "Agrawal lead", "Agrawal senior", "Agrawal implementation", "Agrawal optimization", "Agrawal design",
-    "Agrawal protocol", "Agrawal systems", "Agrawal infrastructure", "Agrawal stack", "Agrawal security",
-    "Agrawal performance", "Agrawal scalability", "Agrawal innovation", "Agrawal technology",
-    "singhalkritarth expert", "singhalkritarth developer", "singhalkritarth engineer",
-    "singhalkritarth specialist", "singhalkritarth researcher", "singhalkritarth architect",
-    "singhalkritarth lead", "singhalkritarth senior", "singhalkritarth implementation",
-    "singhalkritarth optimization", "singhalkritarth design", "singhalkritarth protocol",
-    "singhalkritarth systems", "singhalkritarth infrastructure", "singhalkritarth stack",
-    "singhalkritarth security", "singhalkritarth performance", "singhalkritarth scalability",
-    "singhalkritarth innovation", "singhalkritarth technology", "Kritarth1107 expert", "Kritarth1107 developer",
-    "Kritarth1107 engineer", "Kritarth1107 specialist", "Kritarth1107 researcher", "Kritarth1107 architect",
-    "Kritarth1107 lead", "Kritarth1107 senior", "Kritarth1107 implementation", "Kritarth1107 optimization",
-    "Kritarth1107 design", "Kritarth1107 protocol", "Kritarth1107 systems", "Kritarth1107 infrastructure",
-    "Kritarth1107 stack", "Kritarth1107 security", "Kritarth1107 performance", "Kritarth1107 scalability",
-    "Kritarth1107 innovation", "Kritarth1107 technology", "Software Engineer expert",
-    "Software Engineer developer", "Software Engineer engineer", "Software Engineer specialist",
-    "Software Engineer researcher", "Software Engineer architect", "Software Engineer lead",
-    "Software Engineer senior", "Software Engineer implementation", "Software Engineer optimization",
-    "Software Engineer design", "Software Engineer protocol", "Software Engineer systems",
-    "Software Engineer infrastructure", "Software Engineer stack", "Software Engineer security",
-    "Software Engineer performance", "Software Engineer scalability", "Software Engineer innovation",
-    "Software Engineer technology", "Technical Founder expert", "Technical Founder developer",
-    "Technical Founder engineer", "Technical Founder specialist", "Technical Founder researcher",
-    "Technical Founder architect", "Technical Founder lead", "Technical Founder senior",
-    "Technical Founder implementation", "Technical Founder optimization", "Technical Founder design",
-    "Technical Founder protocol", "Technical Founder systems", "Technical Founder infrastructure",
-    "Technical Founder stack", "Technical Founder security", "Technical Founder performance",
-    "Technical Founder scalability", "Technical Founder innovation", "Technical Founder technology",
-    "Infrastructure Engineer expert", "Infrastructure Engineer developer", "Infrastructure Engineer engineer",
-    "Infrastructure Engineer specialist", "Infrastructure Engineer researcher",
-    "Infrastructure Engineer architect", "Infrastructure Engineer lead", "Infrastructure Engineer senior",
-    "Infrastructure Engineer implementation", "Infrastructure Engineer optimization",
-    "Infrastructure Engineer design", "Infrastructure Engineer protocol", "Infrastructure Engineer systems",
-    "Infrastructure Engineer infrastructure", "Infrastructure Engineer stack", "Infrastructure Engineer security",
-    "Infrastructure Engineer performance", "Infrastructure Engineer scalability",
-    "Infrastructure Engineer innovation", "Infrastructure Engineer technology", "Builder expert",
-    "Builder developer", "Builder engineer", "Builder specialist", "Builder researcher", "Builder architect",
-    "Builder lead", "Builder senior", "Builder implementation", "Builder optimization", "Builder design",
-    "Builder protocol", "Builder systems", "Builder infrastructure", "Builder stack", "Builder security",
-    "Builder performance", "Builder scalability", "Builder innovation", "Builder technology", "Writer expert",
-    "Writer developer", "Writer engineer", "Writer specialist", "Writer researcher", "Writer architect",
-    "Writer lead", "Writer senior", "Writer implementation", "Writer optimization", "Writer design",
-    "Writer protocol", "Writer systems", "Writer infrastructure", "Writer stack", "Writer security",
-    "Writer performance", "Writer scalability", "Writer innovation", "Writer technology", "Cryptography expert",
-    "Cryptography developer", "Cryptography engineer", "Cryptography specialist", "Cryptography researcher",
-    "Cryptography architect", "Cryptography lead", "Cryptography senior", "Cryptography implementation",
-    "Cryptography optimization", "Cryptography design", "Cryptography protocol", "Cryptography systems",
-    "Cryptography infrastructure", "Cryptography stack", "Cryptography security", "Cryptography performance",
-    "Cryptography scalability", "Cryptography innovation", "Cryptography technology", "zkSNARKs expert",
-    "zkSNARKs developer", "zkSNARKs engineer", "zkSNARKs specialist", "zkSNARKs researcher",
-    "zkSNARKs architect", "zkSNARKs lead", "zkSNARKs senior", "zkSNARKs implementation", "zkSNARKs optimization",
-    "zkSNARKs design", "zkSNARKs protocol", "zkSNARKs systems", "zkSNARKs infrastructure", "zkSNARKs stack",
-    "zkSNARKs security", "zkSNARKs performance", "zkSNARKs scalability", "zkSNARKs innovation",
-    "zkSNARKs technology", "FHE expert", "FHE developer", "FHE engineer", "FHE specialist", "FHE researcher",
-    "FHE architect", "FHE lead", "FHE senior", "FHE implementation", "FHE optimization", "FHE design",
-    "FHE protocol", "FHE systems", "FHE infrastructure", "FHE stack", "FHE security", "FHE performance",
-    "FHE scalability", "FHE innovation", "FHE technology", "Fully Homomorphic Encryption expert",
-    "Fully Homomorphic Encryption developer", "Fully Homomorphic Encryption engineer",
-    "Fully Homomorphic Encryption specialist", "Fully Homomorphic Encryption researcher",
-    "Fully Homomorphic Encryption architect", "Fully Homomorphic Encryption lead",
-    "Fully Homomorphic Encryption senior", "Fully Homomorphic Encryption implementation",
-    "Fully Homomorphic Encryption optimization", "Fully Homomorphic Encryption design",
-    "Fully Homomorphic Encryption protocol", "Fully Homomorphic Encryption systems",
-    "Fully Homomorphic Encryption infrastructure", "Fully Homomorphic Encryption stack",
-    "Fully Homomorphic Encryption security", "Fully Homomorphic Encryption performance",
-    "Fully Homomorphic Encryption scalability", "Fully Homomorphic Encryption innovation",
-    "Fully Homomorphic Encryption technology", "Zero-Knowledge Proofs expert", "Zero-Knowledge Proofs developer",
-    "Zero-Knowledge Proofs engineer", "Zero-Knowledge Proofs specialist", "Zero-Knowledge Proofs researcher",
-    "Zero-Knowledge Proofs architect", "Zero-Knowledge Proofs lead", "Zero-Knowledge Proofs senior",
-    "Zero-Knowledge Proofs implementation", "Zero-Knowledge Proofs optimization", "Zero-Knowledge Proofs design",
-    "Zero-Knowledge Proofs protocol", "Zero-Knowledge Proofs systems", "Zero-Knowledge Proofs infrastructure",
-    "Zero-Knowledge Proofs stack", "Zero-Knowledge Proofs security", "Zero-Knowledge Proofs performance",
-    "Zero-Knowledge Proofs scalability", "Zero-Knowledge Proofs innovation", "Zero-Knowledge Proofs technology",
-    "Groth16 expert", "Groth16 developer", "Groth16 engineer", "Groth16 specialist", "Groth16 researcher",
-    "Groth16 architect", "Groth16 lead", "Groth16 senior", "Groth16 implementation", "Groth16 optimization",
-    "Groth16 design", "Groth16 protocol", "Groth16 systems", "Groth16 infrastructure", "Groth16 stack",
-    "Groth16 security", "Groth16 performance", "Groth16 scalability", "Groth16 innovation", "Groth16 technology",
-    "PLONK expert", "PLONK developer", "PLONK engineer", "PLONK specialist", "PLONK researcher",
-    "PLONK architect", "PLONK lead", "PLONK senior", "PLONK implementation", "PLONK optimization",
-    "PLONK design", "PLONK protocol", "PLONK systems", "PLONK infrastructure", "PLONK stack", "PLONK security",
-    "PLONK performance", "PLONK scalability", "PLONK innovation", "PLONK technology", "Rust expert",
-    "Rust developer", "Rust engineer", "Rust specialist", "Rust researcher", "Rust architect", "Rust lead",
-    "Rust senior", "Rust implementation", "Rust optimization", "Rust design", "Rust protocol", "Rust systems",
-    "Rust infrastructure", "Rust stack", "Rust security", "Rust performance", "Rust scalability",
-    "Rust innovation", "Rust technology", "Rust Programming expert", "Rust Programming developer",
-    "Rust Programming engineer", "Rust Programming specialist", "Rust Programming researcher",
-    "Rust Programming architect", "Rust Programming lead", "Rust Programming senior",
-    "Rust Programming implementation", "Rust Programming optimization", "Rust Programming design",
-    "Rust Programming protocol", "Rust Programming systems", "Rust Programming infrastructure",
-    "Rust Programming stack", "Rust Programming security", "Rust Programming performance",
-    "Rust Programming scalability", "Rust Programming innovation", "Rust Programming technology"
+    "Kritarth Agrawal",
+    "Kavach",
+    "Kavach CareOS",
+    "Airchains",
+    "GraniteDB",
+    "PocketHunter",
+    "Lurkwire",
+    "zkFHE",
+    "AI Agents",
+    "Rust",
   ],
   openGraph: {
-    title: "Kritarth Agrawal",
-    description: "Builder of verifiable infrastructure for AI agents.",
-    images: ["/kritarth-agrawal.png"],
+    title: DATA.name,
+    description: DATA.description,
+    url: DATA.url,
+    siteName: DATA.name,
+    locale: "en_US",
+    type: "website",
+    images: [DATA.avatarUrl],
   },
   twitter: {
+    title: DATA.name,
     card: "summary_large_image",
-    title: "Kritarth Agrawal",
-    description: "Builder of verifiable infrastructure for AI agents.",
-    images: ["/kritarth-agrawal.png"],
+    description: DATA.description,
+    images: [DATA.avatarUrl],
   },
 };
 
@@ -157,11 +59,41 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html
-      lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
-    >
-      <body className="min-h-full flex flex-col">{children}</body>
+    <html lang="en" suppressHydrationWarning>
+      <body
+        className={cn(
+          "relative min-h-screen bg-background font-sans antialiased",
+          geistSans.variable,
+          geistMono.variable,
+        )}
+      >
+        <ThemeProvider attribute="class" defaultTheme="dark" enableSystem>
+          <div className="absolute inset-x-0 top-0 z-0 h-[100px] overflow-hidden">
+            <div
+              className="h-full w-full"
+              style={{
+                maskImage: "linear-gradient(to bottom, black, transparent)",
+                WebkitMaskImage:
+                  "linear-gradient(to bottom, black, transparent)",
+              }}
+            >
+              <FlickeringGrid
+                className="size-full"
+                squareSize={2}
+                gridGap={2}
+                flickerChance={0.12}
+                maxOpacity={0.28}
+              />
+            </div>
+          </div>
+
+          <div className="relative z-10 mx-auto max-w-2xl px-6 py-12 pb-24 sm:py-24">
+            {children}
+          </div>
+
+          <Navbar />
+        </ThemeProvider>
+      </body>
     </html>
   );
 }
