@@ -3,14 +3,16 @@ import { Icons } from "@/components/icons";
 
 export interface WorkItem {
   company: string;
-  href: string;
+  href?: string;
+  visitUrl?: string;
+  tags: string[];
   badges: string[];
   location: string;
   title: string;
   monogram: string;
   logoUrl?: string;
   accent: string;
-  start: string;
+  start?: string;
   end: string;
   description: string;
 }
@@ -109,6 +111,8 @@ export const DATA = {
   work: [
     {
       company: "Kavach Care",
+      visitUrl: "https://kavach.care",
+      tags: ["AI Care", "Healthcare", "WhatsApp"],
       href: "https://kavach.care",
       badges: ["Full-time", "On-site"],
       location: "Bengaluru, Karnataka, India",
@@ -119,10 +123,25 @@ export const DATA = {
       start: "Jul 2026",
       end: "Present",
       description:
-        "Leading the build of an AI care companion that helps families manage medicines, reports, and everyday care through WhatsApp.",
+        "Building Kavach CareOS, an AI care companion that helps families coordinate medicines, reports, and daily care through familiar WhatsApp conversations.",
     },
     {
+      company: "Zeroknow Technologies",
+      tags: ["AI Research", "AI Development", "R&D"],
+      badges: [],
+      location: "Raipur, Chhattisgarh, India",
+      title: "Director",
+      monogram: "Z",
+      logoUrl: "/zeroknow-logo.svg",
+      accent: "#c6e949",
+      start: "May 2026",
+      end: "Present",
+      description: "Directing research and development at Zeroknow, an AI agency focused on exploring emerging methods and building practical AI applications.",
+    },
+
+    {
       company: "Stealth Startup",
+      tags: ["Privacy", "Security", "AI Agents"],
       href: "https://github.com/kritarth1107",
       badges: ["Full-time", "Remote"],
       location: "San Francisco Bay Area",
@@ -133,24 +152,28 @@ export const DATA = {
       start: "Jan 2026",
       end: "Present",
       description:
-        "Building local, verifiable privacy and security tools that let autonomous agents use data and tools with clear authorization.",
+        "Building local, verifiable privacy and security tools that let autonomous agents use data and services within clear, provable permissions.",
     },
     {
       company: "Airchains",
+      visitUrl: "https://airchains.io",
+      tags: ["Blockchain", "Privacy Infrastructure", "Engineering"],
       href: "https://airchains.io",
       badges: ["Full-time"],
       location: "Dubai, United Arab Emirates",
       title: "Co-founder & CTO",
       monogram: "A",
-      logoUrl: "/airchains.png",
+      logoUrl: "/airchains-icon.png",
       accent: "#111827",
       start: "Dec 2021",
       end: "Jul 2025",
       description:
-        "Co-founded engineering, built blockchain and privacy infrastructure, and improved proof generation from 30 seconds to under 8 seconds.",
+        "Co-founded and led engineering for blockchain and privacy infrastructure, including proof-generation improvements from 30 seconds to under 8 seconds.",
     },
     {
       company: "Nirala Wealth",
+      visitUrl: "https://www.niralawealth.com/",
+      tags: ["WealthTech", "Fintech", "Advisory"],
       href: "https://www.niralawealth.com/",
       badges: ["Part-time", "Remote"],
       location: "Remote",
@@ -161,10 +184,12 @@ export const DATA = {
       start: "Nov 2022",
       end: "May 2024",
       description:
-        "Advised on secure, paperless investment workflows and the technology needed to support wealth management operations.",
+        "Advised on secure, paperless investment workflows and the technology supporting wealth-management operations and customer experiences.",
     },
     {
       company: "Retcons Technology",
+      visitUrl: "https://retcons.in/",
+      tags: ["GovTech", "Enterprise Software", "Engineering"],
       href: "https://retcons.in/",
       badges: ["Full-time"],
       location: "Raipur, Chhattisgarh, India",
@@ -175,10 +200,11 @@ export const DATA = {
       start: "May 2020",
       end: "Aug 2022",
       description:
-        "Led delivery of government and enterprise platforms, including COVID movement-permit systems built for reliable, high-volume use.",
+        "Led delivery of government and enterprise software, including high-volume COVID movement-permit systems designed for reliable public use.",
     },
     {
       company: "Blockchain District Hyderabad",
+      tags: ["Blockchain", "Community", "Cryptography"],
       href: "https://www.linkedin.com/in/kritarthagrawal/",
       badges: ["Freelance"],
       location: "Hyderabad, Telangana, India",
@@ -189,10 +215,26 @@ export const DATA = {
       start: "Jun 2021",
       end: "Oct 2021",
       description:
-        "Contributed to blockchain and cryptography projects in Hyderabad’s startup and developer ecosystem.",
+        "Contributed to blockchain and cryptography initiatives, engaging with Hyderabad’s startup and developer community around emerging technologies.",
+    },
+    {
+      company: "Social Ninja",
+      visitUrl: "https://socialninja.in/",
+      tags: ["Android", "Mobile Development", "Digital Agency"],
+      href: "https://socialninja.in/",
+      badges: [],
+      location: "Raipur, Chhattisgarh, India",
+      title: "Android Developer",
+      monogram: "SN",
+      logoUrl: "/socialninja-logo.png",
+      accent: "#111827",
+      start: "Aug 2018",
+      end: "Dec 2019",
+      description: "Developed Android applications for agency clients, contributing to mobile product features and software delivery across customer projects.",
     },
     {
       company: "Freelance Application Development",
+      tags: ["Android", "Web Development", "Full-Stack"],
       href: "https://www.linkedin.com/in/kritarthagrawal/",
       badges: ["Freelance"],
       location: "India",
@@ -203,7 +245,7 @@ export const DATA = {
       start: "Jan 2018",
       end: "May 2020",
       description:
-        "Built web and mobile products for local businesses and startups, from early requirements through launch.",
+        "Delivered web and mobile products for businesses and startups, taking projects from early requirements through implementation and launch.",
     },
   ] satisfies WorkItem[],
 
@@ -268,8 +310,8 @@ export const DATA = {
       links: [{ type: "Source", href: "https://github.com/kritarth1107/GraniteDB" }],
     },
     {
-      title: "Junction",
-      iconUrl: "/airchains.png",
+      title: "Airchains Junction",
+      iconUrl: "/airchains-icon.png",
       href: "https://github.com/airchains-network/junction",
       dates: "Airchains",
       active: true,

@@ -9,7 +9,7 @@ export function ProjectShowcase({ projects }: { projects: ProjectItem[] }) {
 
   return (
     <div className="relative w-full">
-      <div aria-hidden="true" className="absolute bottom-4 left-[13px] top-4 w-px bg-border" />
+      <div aria-hidden="true" className="absolute bottom-4 left-1 top-4 w-px bg-border" />
       <div className="flex w-full flex-col gap-7">
         {projects.map((project, index) => (
           <motion.div
@@ -18,13 +18,11 @@ export function ProjectShowcase({ projects }: { projects: ProjectItem[] }) {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.12 }}
             transition={{ duration: reduceMotion ? 0 : 0.4, delay: reduceMotion ? 0 : (index % 2) * 0.08, ease: "easeOut" }}
-            className="relative min-w-0 pl-11"
+            className="relative min-w-0 pl-14"
           >
-            <span className="absolute left-0 top-0.5 z-10 flex size-7 items-center justify-center overflow-hidden rounded-full border bg-background shadow-sm">
+            <span className="absolute -left-4 top-0 z-10 flex size-8 items-center justify-center overflow-hidden rounded-full border bg-background shadow-sm">
               {project.iconUrl ? (
                 <img src={project.iconUrl} alt="" className="size-full object-cover" />
-              ) : project.logoUrl ? (
-                <img src={project.logoUrl} alt="" className="size-4 object-contain" />
               ) : (
                 <span className="size-2 rounded-full bg-primary" />
               )}

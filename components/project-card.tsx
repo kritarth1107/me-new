@@ -73,9 +73,7 @@ export function ProjectCard({ project }: { project: ProjectItem }) {
     <article className="group min-w-0">
       <div className="flex items-center justify-between gap-3">
         <div className="min-w-0">
-          <h3 className="flex min-h-9 items-center text-base font-semibold tracking-tight">
-            {project.logoUrl || project.iconUrl ? <ProjectWordmark project={project} /> : project.title}
-          </h3>
+          <h3 className="flex min-h-9 items-center text-base font-semibold tracking-tight">{project.title}</h3>
         </div>
         {project.links.length > 0 && (
           <Link href={project.href} target="_blank" rel="noopener noreferrer" aria-label={`Open ${project.title}`} className="mt-1 shrink-0 text-muted-foreground transition-colors hover:text-foreground">
