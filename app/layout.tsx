@@ -20,36 +20,71 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL(DATA.url),
   title: {
-    default: DATA.name,
+    default: "Kritarth Agrawal — Technical Founder & Systems Engineer",
     template: `%s | ${DATA.name}`,
   },
-  description: DATA.description,
+  description:
+    "Technical founder and systems engineer building AI care at Kavach and verifiable privacy infrastructure for autonomous agents. Based in Bengaluru, India.",
+  applicationName: DATA.name,
+  authors: [{ name: DATA.name, url: "https://www.linkedin.com/in/kritarthagrawal/" }],
+  creator: DATA.name,
+  publisher: DATA.name,
   keywords: [
     "Kritarth Agrawal",
-    "Kavach",
+    "technical founder",
+    "systems engineer",
+    "AI healthcare",
     "Kavach CareOS",
-    "Airchains",
+    "AI agents",
+    "verifiable privacy",
+    "cryptography",
+    "Rust",
     "GraniteDB",
     "PocketHunter",
     "Lurkwire",
-    "zkFHE",
-    "AI Agents",
-    "Rust",
   ],
+  alternates: {
+    canonical: "/",
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
+  },
   openGraph: {
-    title: DATA.name,
-    description: DATA.description,
+    title: "Kritarth Agrawal — Technical Founder & Systems Engineer",
+    description:
+      "Building AI care at Kavach and verifiable privacy infrastructure for autonomous agents.",
     url: DATA.url,
     siteName: DATA.name,
     locale: "en_US",
     type: "website",
-    images: [DATA.avatarUrl],
+    images: [
+      {
+        url: "/social-preview.png",
+        width: 1731,
+        height: 909,
+        alt: "Kritarth Agrawal, technical founder and systems engineer",
+      },
+    ],
   },
   twitter: {
-    title: DATA.name,
+    title: "Kritarth Agrawal — Technical Founder & Systems Engineer",
     card: "summary_large_image",
-    description: DATA.description,
-    images: [DATA.avatarUrl],
+    description:
+      "Building AI care at Kavach and verifiable privacy infrastructure for autonomous agents.",
+    images: [
+      {
+        url: "/social-preview.png",
+        alt: "Kritarth Agrawal, technical founder and systems engineer",
+      },
+    ],
   },
 };
 
